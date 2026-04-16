@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Masud King VIP Mobile UI</title>
+    <style>
+        :root {
+            --gold: #ffcc00;
+            --gold-dark: #b8860b;
+            --neon-red: #ff3131;
+            --bg-black: #0a0a0a;
+            --card-bg: #151515;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Mobile Screen Frame (চারকোণা লোগো বা মোবাইলের মতো লুক) */
+        .mobile-frame {
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            background: var(--bg-black);
+            position: relative;
+            border: 4px solid #222;
+            border-radius: 40px; /* মোবাইলের মতো রাউন্ডেড কর্নার */
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px rgba(184, 134, 11, 0.2);
+            overflow: hidden;
+        }
+
+        /* Top Notch (মোবাইলের ওপরের ক্যামেরার অংশ) */
+        .notch {
+            width: 150px;
+            height: 25px;
+            background: #222;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 10;
+        }
+
+        /* Header Area */
+        .app-header {
+            padding: 50px 20px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .app-header h1 {
+            color: var(--gold);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+        }
+
+        .owner-tag {
+            font-size: 10px;
+            color: #777;
+            text-transform: uppercase;
+            margin-top: 5px;
+            letter-spacing: 3px;
+        }
+
+        /* Main Content Scrollable Area */
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* Prediction Card */
+        .prediction-main {
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border-radius: 30px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid var(--gold-dark);
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .next-label { font-size: 12px; color: #aaa; margin-bottom: 8px; display: block; }
+        .period-no { font-size: 20px; color: #fff; font-weight: bold; margin-bottom: 20px; }
+        
+        #signalText {
+            font-size: 70px;
+            font-weight: 900;
+            margin: 15px 0;
+            transition: 0.5s;
+        }
+
+        /* History Section */
+        .section-title {
+            color: var(--gold);
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            background: var(--glass);
+            padding: 15px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .p-no { color: #888; font-size: 14px; }
+        .p-res { font-weight: bold; font-size: 18px; color: #fff; }
+        
+        .type-badge {
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .big-bg { background: rgba(255, 49, 49, 0.1); color: var(--neon-red); border: 1px solid var(--neon-red); }
+        .small-bg { background: rgba(255, 204, 0, 0.1); color: var(--gold); border: 1px solid var(--gold); }
+
+        /* Floating Bottom Action */
+        .bottom-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            height: 60px;
+            border-radius: 20px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-refresh {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 5px 20px rgba(255, 204, 0, 0.3);
+        }
+
+        .btn-refresh:active { transform: scale(0.95); }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="mobile-frame">
+    <div class="notch"></div>
+
+    <div class="app-header">
+        <h1>MASUD KING VIP</h1>
+        <div class="owner-tag">OWNER: RANA VIP</div>
+    </div>
+
+    <div class="scroll-area">
+        
+        <div class="prediction-main">
+            <span class="next-label">⏱️ NEXT PERIOD NUMBER</span>
+            <div class="period-no" id="periodNumber">LOADING...</div>
+            
+            <div style="width: 50px; height: 2px; background: var(--gold-dark); margin: 0 auto 15px;"></div>
+            
+            <span class="next-label">🎯 AI SYSTEM SIGNAL</span>
+            <div id="signalText">--</div>
+        </div>
+
+        <div class="section-title">
+            <div style="width: 4px; height: 15px; background: var(--gold);"></div>
+            RECENT SERVER DATA
+        </div>
+
+        <div class="history-list" id="historyList">
+            <div style="color: #444; text-align: center; padding: 20px;">Fetching server results...</div>
+        </div>
+
+    </div>
+
+    <div class="bottom-nav">
+        <button class="btn btn-refresh" onclick="fetchData()">🔄 UPDATE SERVER</button>
+    </div>
+</div>
+
+<script>
+    const API_URL = "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json";
+
+    async function fetchData() {
+        try {
+            const response = await fetch(API_URL);
+            const json = await response.json();
+            const list = json.data.list;
+            
+            // Update Main Signal
+            const latest = list[0];
+            const nextP = (BigInt(latest.issueNumber) + 1n).toString();
+            document.getElementById('periodNumber').innerText = nextP;
+
+            const num = Number(latest.number);
+            const signal = (num <= 4) ? "SMALL" : "BIG";
+            const signalDiv = document.getElementById('signalText');
+            
+            signalDiv.innerText = signal;
+            if(signal === "BIG") {
+                signalDiv.style.color = "var(--neon-red)";
+                signalDiv.style.textShadow = "0 0 30px rgba(255, 49, 49, 0.5)";
+            } else {
+                signalDiv.style.color = "var(--gold)";
+                signalDiv.style.textShadow = "0 0 30px rgba(255, 204, 0, 0.5)";
+            }
+
+            // Update History List
+            let historyHtml = '';
+            list.slice(0, 8).forEach(item => {
+                const n = Number(item.number);
+                const s = (n <= 4) ? "SMALL" : "BIG";
+                const badge = (s === "BIG") ? "big-bg" : "small-bg";
+                
+                historyHtml += `
+                    <div class="history-item">
+                        <div>
+                            <div class="p-no">Period: ${item.issueNumber.slice(-3)}</div>
+                            <div class="p-res">Result: ${n}</div>
+                        </div>
+                        <div class="type-badge ${badge}">${s}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('historyList').innerHTML = historyHtml;
+
+        } catch (error) {
+            console.log("Server Error");
+        }
+    }
+
+    // Auto Refresh every 8 seconds
+    setInterval(fetchData, 8000);
+    fetchData();
+</script>
+
+</body>
+  </html>
